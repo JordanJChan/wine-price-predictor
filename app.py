@@ -49,7 +49,7 @@ def suggest(field):
 @app.route("/", methods=["GET", "POST"])
 def index():
     year = date.today().year
-    if request.method == "GET" and "clear" in request.args:
+    if request.method == "GET" and request.args.get("example") != "1":
         return render_template("index.html", wine={}, year=year, price=None)
 
     source = request.form if request.method == "POST" else example

@@ -18,6 +18,19 @@ class PredictionTest(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertTrue(response.data)
 
+    def test_initial_form_is_blank(self):
+        page = self.client.get("/").data
+        self.assertEqual(page.count(b'value=""'), 7)
+        self.assertNotIn(b'class="price"', page)
+        self.assertIn(b'href="/?example=1">Load example', page)
+
+    def test_load_example(self):
+        page = self.client.get("/?example=1").get_data(as_text=True)
+        for value in example.values():
+            self.assertIn(f'value="{value}"', page)
+        self.assertIn("$28.44", page)
+        self.assertIn('href="/">Clear', page)
+
     def test_example(self):
         response = self.client.post("/", data=example)
         self.assertEqual(response.status_code, 200)

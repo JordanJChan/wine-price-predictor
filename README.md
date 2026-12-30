@@ -34,7 +34,7 @@ Review score was the strongest predictor. Errors were larger for expensive wines
 
 Enter the winery, grape variety, country, state or province, and review score (80–100). Vintage and region are optional. The form suggests matching names as you type.
 
-Select **Predict price** to see the estimated price per bottle. The prefilled example, a 2014 Cinnabar Cabernet Franc rated 90 points, returns **$28.44**. Estimates reflect historical review prices and may differ from current retail prices.
+Select **Predict price** to see the estimated price per bottle. Select **Load example** to try a 2014 Cinnabar Cabernet Franc rated 90 points. Its estimated price is **$28.44**. Estimates reflect historical review prices and may differ from current retail prices.
 
 ## Setup
 
