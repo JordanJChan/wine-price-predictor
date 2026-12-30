@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wine price predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Wine price predictor</h1>
+    <button class="plain" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.1"/></svg>How it works</button>
+  </header>
+  <p class="intro">Enter a wine’s details to estimate its price per bottle.</p>
+  <div class="layout">
+    <form class="panel" method="post" action="/#result">
+      <div class="heading">
+        <h2>Wine details</h2>
+        <div class="links">
+          <a href="/">Load example</a><span></span><a href="/?clear">Clear</a>
+        </div>
+      </div>
+      {% if errors %}<div role="alert" tabindex="-1">{{ errors | join(' ') }}</div>{% endif %}
+      <div class="grid">
+        {% macro field(name, label, placeholder, optional=false, wide=false, limits=none) %}
+        <label class="{{ 'wide' if wide }}">{{ label }}
+          {% if optional %}<small>Optional</small>{% endif %}
+          <input name="{{ name }}" placeholder="{{ placeholder }}" value="{{ wine.get(name, '') }}"
+            {% if limits %}type="number" min="{{ limits[0] }}" max="{{ limits[1] }}" step="1"
+            {% else %}type="text" maxlength="150" list="{{ name }}-list" autocomplete="off"{% endif %}
+            {% if not optional %}required{% endif %}>
+          {% if not limits %}<datalist id="{{ name }}-list"></datalist>{% endif %}
+        </label>
+        {% endmacro %}
+        {{ field('winery', 'Winery', 'e.g. Cinnabar', wide=true) }}
+        {{ field('variety', 'Grape variety', 'e.g. Cabernet Franc') }}
+        {{ field('vintage', 'Vintage', 'e.g. 2014', optional=true, limits=(1900, year)) }}
+        {{ field('country', 'Country', 'e.g. US') }}
+        {{ field('province', 'State or province', 'e.g. California') }}
+        {{ field('region_1', 'Region', 'e.g. Lodi', optional=true) }}
+        {{ field('points', 'Review score (80–100)', 'e.g. 90', limits=(80, 100)) }}
+      </div>
+      <button class="primary" type="submit">Predict price <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <section id="result" aria-label="Wine price estimate" class="{{ 'empty' if price is none }}">
+      <div class="eyebrow">Estimated price</div>
+      <div class="estimate">
+        <div class="price">${{ price }}</div>
+        <div class="unit">USD per bottle</div>
+        <div class="ornament">✦</div>
+        <h2>{{ wine.vintage }} {{ wine.winery }}</h2>
+        <p>{{ wine.variety }} · {{ wine.region_1 or wine.province }}, {{ wine.country }}</p>
+      </div>
+      <div class="pending"><h2>Ready to estimate</h2><p>Select Predict price to see your result.</p></div>
+      <img src="{{ url_for('static', filename='vineyard.svg') }}" alt="">
+    </section>
+  </div>
+  <section class="metrics" aria-labelledby="metrics-title">
+    <h2 id="metrics-title">Test set performance</h2>
+    <dl>
+      <div><dt>R&sup2;</dt><dd>0.5334</dd></div>
+      <div><dt>MAE</dt><dd>$12.42</dd></div>
+      <div><dt>RMSE</dt><dd>$28.57</dd></div>
+    </dl>
+  </section>
+  <footer>Estimates are based on historical wine reviews. Actual retail prices may vary.</footer>
+</main>
+<dialog aria-labelledby="about">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <h2 id="about">How it works</h2>
+  <p>This tool estimates the price of one bottle in US dollars using an XGBoost model trained on Wine Enthusiast reviews. The opening example is a 2014 Cinnabar Cabernet Franc.</p>
+  <p>Use the reviewer’s score on the 100-point scale. Start typing to choose names the model recognizes. You can also enter new names, though estimates may be less reliable. Leave the vintage or region blank if unknown.</p>
+  <p>On held-out wines, predictions differed from recorded prices by $12.42 on average in absolute terms. Expensive bottles can have much larger errors.</p>
+</dialog>
+</body>
+</html>

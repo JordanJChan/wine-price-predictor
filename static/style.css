@@ -1,0 +1,75 @@
+:root{--ink:#341e27;--red:#741f3b;--muted:#766a68;--gold:#f1c896;--paper:#faf7f1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+main{width:min(1080px,90%);margin:auto}
+header,.heading,.links,.plain,button,.eyebrow,.ornament{display:flex;align-items:center}
+header,.heading{justify-content:space-between}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,.price{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0;line-height:1.12}
+a,button{color:var(--red);cursor:pointer;text-decoration:none}
+button{background:none;border:0;padding:0;font:inherit}
+.plain,.links{font-size:14px;font-weight:600;gap:8px}
+.plain:hover,.links a:hover{text-decoration:underline}
+header{margin:40px 0 9px;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(38px,4vw,56px);letter-spacing:-1.8px}
+.intro{margin:0 0 30px;color:var(--muted);font-size:17px}
+.layout{display:grid;grid-template-columns:1.27fr 1fr;gap:26px}
+.panel,#result{border-radius:20px;box-shadow:0 5px 20px #41122708;min-width:0}
+.panel{background:#fffefa;border:1px solid #e6ded4;padding:30px 32px}
+h2{font-size:28px;letter-spacing:-.6px}
+.links{gap:14px;font-size:13px}
+.links span{background:#ded4cd;width:1px;height:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin:24px 0 26px}
+.wide{grid-column:1/-1}
+label{min-width:0;font-size:14px;font-weight:600}
+small{color:var(--muted);font-size:12px;margin-left:5px;font-weight:400}
+input{display:block;width:100%;min-width:0;margin-top:7px;border:1px solid #dcd4cd;border-radius:9px;padding:0 13px;height:46px;background:#fff;color:#362c2c;font:400 16px "Segoe UI",Arial,sans-serif}
+input:focus{border-color:var(--red);outline:3px solid #741f3b15}
+input::placeholder{color:#948784}
+.primary{justify-content:center;gap:12px;width:100%;background:var(--red);color:white;border-radius:10px;height:50px;font-weight:600}
+.primary:hover{background:#57132b}
+#result{position:relative;isolation:isolate;overflow:hidden;text-align:center;background:linear-gradient(165deg,#501328,#75213a 80%);color:#fff8ec;padding:46px 22px 0;scroll-margin:20px}
+#result img{width:100%;position:absolute;bottom:0;left:0;z-index:-1}
+.eyebrow,.ornament{justify-content:center;color:var(--gold);gap:15px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:2.8px;text-transform:uppercase}
+.price{font-size:clamp(60px,6.2vw,88px);letter-spacing:-3px;line-height:1.22;margin:7px 0 2px}
+.unit,#result p{color:#efdad4;font-size:15px}
+.ornament{margin:18px 0;line-height:1}
+.ornament:before,.ornament:after{content:"";height:1px;width:58px;background:#efc19280}
+#result h2{overflow-wrap:anywhere}
+#result p{margin:7px 0 0;overflow-wrap:anywhere}
+.estimate,.pending{padding-bottom:51%}
+.pending,.empty .estimate{display:none}
+.empty .pending{display:block;margin-top:65px}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:23px 0 30px}
+dialog{max-width:min(460px,90%);border:0;border-radius:16px;padding:30px;color:var(--ink);background:var(--paper)}
+dialog button{float:right;font-size:28px;line-height:1}
+dialog::backdrop{background:#24101bad}
+[role=alert]{color:#9e1c34;margin-top:15px}
+@media(max-width:850px){
+main{max-width:590px}
+.layout{grid-template-columns:1fr;gap:20px}
+header{margin-top:28px}
+.intro{margin-bottom:20px}
+.panel{padding:24px}
+#result{padding-top:32px}
+}
+@media(max-width:540px){
+.panel{padding:20px 16px}
+h2{font-size:23px}
+.links{gap:9px;font-size:12px}
+.grid{gap:15px 10px}
+label{font-size:13px}
+small{font-size:11px;margin-left:2px}
+input{padding:0 8px}
+.intro{font-size:15px}
+#result{padding-inline:12px}
+}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.heading{flex-wrap:wrap;gap:12px}}
+
+.metrics{margin-top:24px;padding:20px 12px;text-align:center;border-block:1px solid #e6ded4}
+.metrics h2{font:600 15px "Segoe UI",Arial,sans-serif;letter-spacing:normal}
+.metrics dl{display:grid;grid-template-columns:repeat(3,1fr);max-width:680px;margin:16px auto 0}
+.metrics dl div+div{border-left:1px solid #ded4cd}
+.metrics dt{color:var(--muted);font-size:13px;font-weight:600}
+.metrics dd{margin:4px 0 0;color:var(--red);font:clamp(20px,4vw,28px) Georgia,serif}
