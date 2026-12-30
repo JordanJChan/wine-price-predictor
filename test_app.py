@@ -7,6 +7,17 @@ class PredictionTest(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    def test_health(self):
+        response = self.client.get("/healthz")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, {"status": "ok"})
+
+    def test_assets(self):
+        for filename in ("app.js", "style.css", "vineyard.svg"):
+            with self.client.get("/static/" + filename) as response:
+                self.assertEqual(response.status_code, 200)
+                self.assertTrue(response.data)
+
     def test_example(self):
         response = self.client.post("/", data=example)
         self.assertEqual(response.status_code, 200)

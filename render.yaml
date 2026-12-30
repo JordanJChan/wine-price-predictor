@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: wine-price-predictor
+    runtime: python
+    plan: free
+    branch: main
+    buildCommand: python -m pip install --no-cache-dir -r requirements.txt && python -m unittest -v test_app
+    startCommand: python -m gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"

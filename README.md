@@ -1,5 +1,20 @@
 # Wine price predictor
 
+## Deploy on Render
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/JordanJChan/wine-price-predictor)
+
+Use the link above or choose **New > Blueprint** in Render and connect this
+repository on `main`. Review the single free web service defined in
+`render.yaml` before applying it. No database, raw dataset, or API key is needed.
+
+The build runs the Flask tests, including predictions from the saved model.
+Gunicorn serves the app on Render's assigned port. Check `/healthz` for
+`{"status":"ok"}`, then open the homepage and submit the example to verify
+a prediction of $28.44. The first request after inactivity can take longer.
+
+## Local development
+
 Use Python 3.13 in a virtual environment. From the project directory:
 
 ```sh

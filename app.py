@@ -31,6 +31,12 @@ example = dict(points="90", vintage="2014", country="US", province="California",
                region_1="Lodi", variety="Cabernet Franc", winery="Cinnabar")
 
 
+@app.get("/healthz")
+def health():
+    # Model loading completes before this worker can serve requests.
+    return {"status": "ok"}
+
+
 @app.get("/suggest/<field>")
 def suggest(field):
     query = request.args.get("q", "").strip().casefold()
