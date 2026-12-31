@@ -2,6 +2,8 @@
 
 **[Try the live wine price predictor](https://wine-price-predictor-ur4x.onrender.com/)**
 
+> **Note:** The live demo is hosted on Render and may take a moment to load after a period of inactivity.
+
 Wine Price Predictor estimates the price of a bottle in US dollars from an expert review score and details about the wine. The project compares four regression models, examines what drives their predictions, and makes the best-performing model available through a Flask web app.
 
 ## Dataset
@@ -35,6 +37,8 @@ Review score was the strongest predictor. Errors were larger for expensive wines
 Enter the winery, grape variety, country, state or province, and review score (80–100). Vintage and region are optional. The form suggests matching names as you type.
 
 Select **Predict price** to see the estimated price per bottle. Select **Load example** to try a 2014 Cinnabar Cabernet Franc rated 90 points. Its estimated price is **$28.44**. Estimates reflect historical review prices and may differ from current retail prices.
+
+![Wine Price Predictor Web Application](images/wine-price-predictor.png)
 
 ## Setup
 
