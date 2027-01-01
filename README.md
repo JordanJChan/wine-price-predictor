@@ -59,3 +59,7 @@ python app.py
 ```
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000)
+
+## Technologies Used
+
+Python, Jupyter Notebook, pandas, NumPy, Matplotlib, scikit-learn, XGBoost, LightGBM, joblib, Flask, HTML, CSS, JavaScript, Render
